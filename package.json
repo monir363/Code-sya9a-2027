@@ -1,0 +1,7 @@
+{
+  "name": "Code-sya9a-2027",
+  "version": "1.0.0",
+  "dependencies": {
+    "pi-backend": "^0.1.3"
+  }
+}
