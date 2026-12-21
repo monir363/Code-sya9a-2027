@@ -1,32 +1,25 @@
-const PiNetwork = require('pi-backend');
-
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { uid } = req.body;
-  if (!uid) {
-    return res.status(400).json({ error: 'User UID is required' });
+  const { paymentId } = req.body;
+  if (!paymentId) {
+    return res.status(400).json({ error: 'Payment ID is required' });
   }
 
   try {
-    const pi = new PiNetwork(process.env.PI_API_KEY, process.env.PI_WALLET_SEED);
+    const response = await fetch(`https://minepi.com{paymentId}/approve`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Key ${process.env.PI_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+    });
 
-    const paymentData = {
-      amount: 0.1,
-      memo: 'Testnet Reward - Alhana Mall',
-      metadata: { purpose: 'testnet_a2u' },
-      uid: uid,
-    };
-
-    const paymentId = await pi.createPayment(paymentData);
-    const txid = await pi.submitPayment(paymentId);
-    const completedPayment = await pi.completePayment(paymentId, txid);
-
-    return res.status(200).json({ success: true, txid, payment: completedPayment });
+    const data = await response.json();
+    return res.status(response.status).json(data);
   } catch (err) {
-    console.error('A2U Error:', err);
     return res.status(500).json({ error: err.message });
   }
 }
