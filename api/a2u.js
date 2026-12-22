@@ -24,7 +24,7 @@ export default async function handler(req, res) {
 
     const paymentData = {
       amount: 0.1,
-      memo: 'Testnet Reward - Alhana Mall',
+      memo: 'Testnet Reward - Code-sya9a-2027',
       metadata: { purpose: 'testnet_a2u' },
       uid: uid,
     };
