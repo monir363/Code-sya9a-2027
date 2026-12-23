@@ -1,0 +1,580 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101c2b">
+<title>Code السياقة 2027</title>
+
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+
+<style>
+:root {
+  --bg:#101c2b;
+  --panel:#192b3d;
+  --gold:#f4c45e;
+  --green:#20bd83;
+  --text:#f5f7fa;
+  --muted:#b9c5d0;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Tahoma,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  padding:20px 15px;
+  text-align:center;
+  background:#142438;
+  border-bottom:2px solid var(--gold);
+}
+header h1{margin:0;color:var(--gold);font-size:27px}
+header p{margin:5px 0;color:var(--muted)}
+.container{max-width:950px;margin:auto;padding:15px}
+.card{
+  background:var(--panel);
+  padding:17px;
+  border-radius:15px;
+  margin:15px 0;
+  border:1px solid #30445a;
+}
+h2,h3{color:var(--gold)}
+button{
+  border:0;
+  padding:12px 16px;
+  margin:5px 3px;
+  border-radius:9px;
+  cursor:pointer;
+  font-weight:bold;
+  font-size:15px;
+  background:var(--gold);
+  color:#172333;
+}
+button.green{background:var(--green);color:white}
+button.dark{background:#30445a;color:white}
+button:disabled{opacity:.5;cursor:not-allowed}
+input{
+  padding:12px;
+  width:100%;
+  border-radius:8px;
+  border:1px solid #52677c;
+  background:#102033;
+  color:white;
+  margin:8px 0;
+}
+nav{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:5px;
+  margin:15px 0;
+}
+nav button{font-size:13px}
+.section{display:none}
+.section.active{display:block}
+.question{
+  padding:12px;
+  margin:10px 0;
+  background:#21384e;
+  border-radius:10px;
+}
+.answer{
+  display:block;
+  width:100%;
+  text-align:right;
+  background:#30465c;
+  color:white;
+  margin:7px 0;
+}
+.answer.correct{background:#13865c}
+.answer.wrong{background:#a83242}
+.status{
+  padding:10px;
+  border-radius:8px;
+  background:#102033;
+  color:var(--muted);
+  margin:10px 0;
+  overflow-wrap:anywhere;
+}
+.signs{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:12px;
+}
+.sign{
+  text-align:center;
+  padding:12px;
+  background:#21384e;
+  border-radius:12px;
+}
+.sign span{font-size:42px;display:block}
+footer{text-align:center;color:var(--muted);padding:25px}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🚗 Code السياقة 2027</h1>
+  <p>تعلم قانون السير واستعد لاجتياز امتحان السياقة</p>
+  <p>Pi Network Mainnet</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>👤 حساب Pi Network</h2>
+    <p id="loginStatus">خاصك تسجل الدخول باش تستعمل خدمات Pi.</p>
+    <button class="green" id="loginBtn" onclick="loginPi()">تسجيل الدخول بـ Pi</button>
+
+    <div id="userInfo" class="status" style="display:none"></div>
+
+    <hr style="border-color:#30445a">
+
+    <h3>❤️ دعم التطبيق</h3>
+    <p>يمكنك دعم تطوير التطبيق بمبلغ 1 Pi.</p>
+    <button onclick="supportApp()" id="supportBtn" disabled>Support 1 Pi</button>
+
+    <h3>🎁 Claim</h3>
+    <p>طلب الحصول على 0.1 Pi عبر خدمة التحويل.</p>
+    <button class="green" onclick="claimPi()" id="claimBtn" disabled>
+      Claim 0.1 Pi
+    </button>
+
+    <div class="status" id="paymentStatus">حالة الدفع والتحويل ستظهر هنا.</div>
+  </div>
+
+  <nav>
+    <button onclick="showSection('home')">الرئيسية</button>
+    <button onclick="showSection('lessons')">الدروس</button>
+    <button onclick="showSection('signs')">الإشارات</button>
+    <button onclick="showSection('safety')">السلامة</button>
+    <button onclick="showSection('quiz')">QCM</button>
+  </nav>
+
+  <section id="home" class="section active">
+    <div class="card">
+      <h2>مرحبا بك في Code السياقة 2027</h2>
+      <p>
+        تعلم قواعد السير، تعرف على علامات المرور،
+        ودرّب نفسك على امتحانات قانون السير.
+      </p>
+      <button class="green" onclick="showSection('lessons')">ابدأ التعلم</button>
+      <button onclick="showSection('quiz')">ابدأ الامتحان</button>
+    </div>
+
+    <div class="card">
+      <h3>محتويات التطبيق</h3>
+      <p>📘 دروس قانون السير</p>
+      <p>🚦 إشارات المرور</p>
+      <p>🛡️ قواعد السلامة الطرقية</p>
+      <p>📝 امتحانات QCM وتصحيح الأجوبة</p>
+    </div>
+  </section>
+
+  <section id="lessons" class="section">
+    <div class="card">
+      <h2>📘 دروس السياقة</h2>
+
+      <h3>1. الأولوية في الطريق</h3>
+      <p>
+        يجب احترام علامات تحديد الأولوية وقواعد المرور،
+        والانتباه للمركبات والمارة.
+      </p>
+
+      <h3>2. مسافة الأمان</h3>
+      <p>
+        يجب ترك مسافة كافية بين سيارتك والسيارة التي أمامك
+        لتتمكن من التوقف بأمان.
+      </p>
+
+      <h3>3. السرعة</h3>
+      <p>
+        احترم السرعة المحددة حسب نوع الطريق والظروف الجوية
+        وحالة حركة السير.
+      </p>
+
+      <h3>4. التجاوز</h3>
+      <p>
+        لا تقم بالتجاوز إلا إذا كان مسموحا والطريق واضحا
+        وكانت المناورة آمنة.
+      </p>
+
+      <h3>5. الوقوف والتوقف</h3>
+      <p>
+        احترم الأماكن المسموح فيها بالوقوف والتوقف
+        ولا تعرقل حركة المرور.
+      </p>
+    </div>
+  </section>
+
+  <section id="signs" class="section">
+    <div class="card">
+      <h2>🚦 إشارات المرور</h2>
+      <div class="signs">
+        <div class="sign"><span>🛑</span>قف</div>
+        <div class="sign"><span>⛔</span>ممنوع المرور</div>
+        <div class="sign"><span>⚠️</span>خطر</div>
+        <div class="sign"><span>🚸</span>ممر الراجلين</div>
+        <div class="sign"><span>🚳</span>ممنوع الدراجات</div>
+        <div class="sign"><span>🚦</span>إشارة ضوئية</div>
+        <div class="sign"><span>↗️</span>اتجاه إجباري</div>
+        <div class="sign"><span>🚫</span>ممنوع</div>
+      </div>
+      <p>هذه رموز توضيحية، ويجب مراجعة الصور الرسمية لإشارات قانون السير المغربي.</p>
+    </div>
+  </section>
+
+  <section id="safety" class="section">
+    <div class="card">
+      <h2>🛡️ السلامة الطرقية</h2>
+      <ul>
+        <li>استعمل حزام السلامة.</li>
+        <li>لا تستعمل الهاتف أثناء القيادة.</li>
+        <li>احترم الراجلين وممرات عبورهم.</li>
+        <li>لا تقد السيارة بسرعة مفرطة.</li>
+        <li>حافظ على مسافة الأمان.</li>
+        <li>تجنب السياقة عند التعب أو النعاس.</li>
+        <li>احترم إشارات المرور وقواعد السير.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="quiz" class="section">
+    <div class="card">
+      <h2>📝 امتحان QCM</h2>
+      <p id="quizProgress">السؤال 1</p>
+      <div id="quizArea"></div>
+      <button class="green" id="nextBtn" onclick="nextQuestion()" disabled>السؤال التالي</button>
+      <button class="dark" onclick="restartQuiz()">إعادة الامتحان</button>
+      <div id="quizResult"></div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Code السياقة 2027 – تعلم السياقة بطريقة سهلة
+</footer>
+
+<script>
+/* =========================
+   PI NETWORK - MAINNET
+========================= */
+
+let piUser = null;
+let accessToken = null;
+let quizIndex = 0;
+let score = 0;
+let answered = false;
+
+const paymentStatus = document.getElementById("paymentStatus");
+
+function status(message) {
+  paymentStatus.textContent = message;
+}
+
+function showSection(id) {
+  document.querySelectorAll(".section").forEach(section => {
+    section.classList.remove("active");
+  });
+  document.getElementById(id).classList.add("active");
+}
+
+function apiPost(url, data) {
+  return fetch(url, {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify(data)
+  }).then(async response => {
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(result.error || result.message || "API error " + response.status);
+    }
+    return result;
+  });
+}
+
+async function loginPi() {
+  try {
+    if (!window.Pi) {
+      throw new Error("Pi SDK ما تحملش. افتح التطبيق من Pi Browser.");
+    }
+
+    Pi.init({version:"2.0", sandbox:false});
+
+    status("جاري تسجيل الدخول...");
+
+    const auth = await Pi.authenticate(
+      ["username", "payments", "wallet_address"],
+      onIncompletePaymentFound
+    );
+
+    piUser = auth.user;
+    accessToken = auth.accessToken;
+
+    document.getElementById("loginStatus").textContent =
+      "مرحبا " + (piUser.username || "بك");
+
+    document.getElementById("userInfo").style.display = "block";
+    document.getElementById("userInfo").textContent =
+      "Pi Username: " + piUser.username;
+
+    document.getElementById("supportBtn").disabled = false;
+    document.getElementById("claimBtn").disabled = false;
+    document.getElementById("loginBtn").disabled = true;
+
+    status("تم تسجيل الدخول بنجاح.");
+  } catch(error) {
+    status("خطأ في تسجيل الدخول: " + error.message);
+  }
+}
+
+/* =========================
+   SUPPORT PAYMENT - U2A
+========================= */
+
+async function supportApp() {
+  if (!piUser || !accessToken) {
+    status("سجل الدخول أولا.");
+    return;
+  }
+
+  try {
+    status("جاري فتح عملية دعم التطبيق...");
+
+    Pi.createPayment({
+      amount: 1,
+      memo: "Support Code السياقة 2027",
+      metadata: {
+        kind: "support",
+        app: "Code السياقة 2027"
+      }
+    }, {
+      onReadyForServerApproval: async function(paymentId) {
+        try {
+          status("جاري تأكيد الدفع...");
+          await apiPost("/api/payments/approve", {
+            paymentId: paymentId
+          });
+          status("تم إرسال طلب الموافقة على الدفع.");
+        } catch(error) {
+          status("خطأ approve: " + error.message);
+        }
+      },
+
+      onReadyForServerCompletion: async function(paymentId, txid) {
+        try {
+          status("جاري إكمال الدفع...");
+          await apiPost("/api/payments/complete", {
+            paymentId: paymentId,
+            txid: txid
+          });
+          status("تم إكمال عملية الدعم بنجاح. شكرا لك!");
+        } catch(error) {
+          status("خطأ complete: " + error.message);
+        }
+      },
+
+      onCancel: function(paymentId) {
+        status("تم إلغاء عملية الدعم.");
+      },
+
+      onError: function(error) {
+        status("خطأ في الدفع: " + (error.message || error));
+      }
+    });
+
+  } catch(error) {
+    status("تعذر بدء الدفع: " + error.message);
+  }
+}
+
+/* =========================
+   INCOMPLETE PAYMENT
+========================= */
+
+async function onIncompletePaymentFound(payment) {
+  try {
+    status("تم العثور على دفع غير مكتمل. جاري المعالجة...");
+    await apiPost("/api/payments/complete", {
+      payment: payment
+    });
+    status("تم إرسال الدفع غير المكتمل للمعالجة.");
+  } catch(error) {
+    status("تعذر استرجاع الدفع غير المكتمل: " + error.message);
+  }
+}
+
+/* =========================
+   CLAIM - A2U
+========================= */
+
+async function claimPi() {
+  if (!piUser || !accessToken) {
+    status("سجل الدخول أولا.");
+    return;
+  }
+
+  const confirmed = confirm(
+    "واش بغيتي تطلب تحويل 0.1 Pi حقيقي من Mainnet؟"
+  );
+
+  if (!confirmed) return;
+
+  try {
+    document.getElementById("claimBtn").disabled = true;
+    status("جاري إرسال طلب Claim...");
+
+    const result = await apiPost("/api/payments/a2u", {
+      uid: piUser.uid,
+      accessToken: accessToken
+    });
+
+    status(result.message || "تم إرسال طلب Claim بنجاح.");
+  } catch(error) {
+    status("خطأ في Claim: " + error.message);
+  } finally {
+    document.getElementById("claimBtn").disabled = false;
+  }
+}
+
+/* =========================
+   QCM QUIZ
+========================= */
+
+const questions = [
+  {
+    q:"ماذا يجب عليك فعله عند علامة قف؟",
+    a:["التوقف التام","زيادة السرعة","التجاوز"],
+    c:0
+  },
+  {
+    q:"ماذا يجب استعماله أثناء القيادة؟",
+    a:["الهاتف","حزام السلامة","سماعات الأذن"],
+    c:1
+  },
+  {
+    q:"متى يجب ترك مسافة الأمان؟",
+    a:["دائما أثناء السير","فقط في الليل","فقط في المدينة"],
+    c:0
+  },
+  {
+    q:"ماذا تعني الإشارة الضوئية الحمراء؟",
+    a:["المرور","الاستعداد","التوقف"],
+    c:2
+  },
+  {
+    q:"هل يسمح باستعمال الهاتف باليد أثناء السياقة؟",
+    a:["نعم دائما","لا","فقط في الطريق السيار"],
+    c:1
+  },
+  {
+    q:"ماذا تفعل عند اقترابك من ممر الراجلين؟",
+    a:["تزيد السرعة","تنتبه وتفسح المجال عند اللزوم","تستعمل المنبه فقط"],
+    c:1
+  },
+  {
+    q:"هل يجب احترام علامات تحديد السرعة؟",
+    a:["نعم","لا","حسب نوع السيارة"],
+    c:0
+  },
+  {
+    q:"ماذا تفعل عند الشعور بالنعاس أثناء السياقة؟",
+    a:["تزيد السرعة","تتوقف في مكان آمن وترتاح","تفتح النافذة فقط وتكمل"],
+    c:1
+  },
+  {
+    q:"متى يكون التجاوز آمنا؟",
+    a:["عندما تكون الرؤية والطريق مناسبتين ويسمح القانون","في المنعرج","عند وجود خط متصل"],
+    c:0
+  },
+  {
+    q:"ما الهدف من حزام السلامة؟",
+    a:["تزيين السيارة","تقليل خطر الإصابة","زيادة السرعة"],
+    c:1
+  }
+];
+
+function renderQuestion() {
+  answered = false;
+  document.getElementById("nextBtn").disabled = true;
+  document.getElementById("quizResult").textContent = "";
+
+  const item = questions[quizIndex];
+  document.getElementById("quizProgress").textContent =
+    "السؤال " + (quizIndex + 1) + " من " + questions.length;
+
+  const area = document.getElementById("quizArea");
+  area.innerHTML = "";
+
+  const title = document.createElement("h3");
+  title.textContent = item.q;
+  area.appendChild(title);
+
+  item.a.forEach((answer, index) => {
+    const button = document.createElement("button");
+    button.className = "answer";
+    button.textContent = answer;
+
+    button.onclick = () => {
+      if (answered) return;
+      answered = true;
+
+      const buttons = area.querySelectorAll(".answer");
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.c) b.classList.add("correct");
+      });
+
+      if (index === item.c) {
+        score++;
+        document.getElementById("quizResult").textContent =
+          "✓ جواب صحيح";
+      } else {
+        button.classList.add("wrong");
+        document.getElementById("quizResult").textContent =
+          "✗ جواب خاطئ. الجواب الصحيح: " + item.a[item.c];
+      }
+
+      document.getElementById("nextBtn").disabled = false;
+    };
+
+    area.appendChild(button);
+  });
+}
+
+function nextQuestion() {
+  if (!answered) return;
+
+  quizIndex++;
+
+  if (quizIndex >= questions.length) {
+    document.getElementById("quizArea").innerHTML = "";
+    document.getElementById("quizProgress").textContent = "انتهى الامتحان";
+    document.getElementById("nextBtn").disabled = true;
+
+    document.getElementById("quizResult").textContent =
+      "النتيجة: " + score + " من " + questions.length;
+
+    return;
+  }
+
+  renderQuestion();
+}
+
+function restartQuiz() {
+  quizIndex = 0;
+  score = 0;
+  renderQuestion();
+}
+
+renderQuestion();
+</script>
+
+</body>
+</html>
